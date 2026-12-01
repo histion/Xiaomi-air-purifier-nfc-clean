@@ -1,0 +1,23 @@
+name: xiaomi_filter_reset
+description: 读取并重置小米空气净化器滤芯（NTAG213）NFC 使用计数器的手机应用。
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # 现有开源库：NFC 会话与 NfcA / MiFare 原始指令透传（不要重复造轮子）
+  nfc_manager: ^3.5.0
+  # 现有开源库：SHA-1 哈希（用于滤芯密码派生）
+  crypto: ^3.0.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true

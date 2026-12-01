@@ -1,0 +1,283 @@
+/* 滤芯助手界面样式
+   规范约束：
+   - 颜色全部来自 Radix Colors CSS 变量（sage 中性 / teal 主色 / red 危险 / amber 提示）
+   - 字号仅 4 级：12 / 14 / 16 / 20px，最小 12px；层级主要靠字重与颜色区分
+   - 边框一律 0.5px；圆角同心：卡片 12 → 内块 8 → 小件 6；不做装饰性阴影
+   - 动效只保留极短过渡：ease-out 250ms */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--sage-2);
+  color: var(--sage-12);
+  font-family: "MiSans", "HarmonyOS Sans SC", "PingFang SC", system-ui, -apple-system, "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+}
+
+#root { min-height: 100vh; }
+
+.page {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px 16px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ---------- 页头（版本号右上，光学对齐标题） ---------- */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 2px 2px 0;
+}
+.app-title {
+  margin: 0;
+  font-size: 20px;       /* 字阶 4/4 */
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.2px;
+  color: var(--sage-12);
+}
+.app-subtitle {
+  margin: 2px 0 0;
+  font-size: 12px;       /* 字阶 1/4 */
+  line-height: 1.5;
+  color: var(--sage-11);
+}
+.version {
+  flex: none;
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--sage-10);
+  background: #ffffff;
+  border: 0.5px solid var(--sage-6);
+  border-radius: 999px;
+  padding: 1px 10px;
+}
+
+/* ---------- 卡片（0.5px 边框，12px 圆角，无阴影） ---------- */
+.card {
+  background: #ffffff;
+  border: 0.5px solid var(--sage-6);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.section-title {
+  font-size: 16px;       /* 字阶 3/4 */
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--sage-12);
+  margin: 0;
+}
+.section-sub {
+  font-size: 12px;
+  color: var(--sage-11);
+  margin: 2px 0 0;
+  line-height: 1.6;
+}
+
+/* ---------- NFC 扫描卡 ---------- */
+.scan-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.nfc-icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--teal-3);
+  color: var(--teal-11);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nfc-icon.off {
+  background: var(--amber-3);
+  color: var(--amber-11);
+}
+.scan-copy { min-width: 0; }
+.status-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--sage-12);
+  line-height: 1.4;
+}
+.status-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--sage-11);
+  line-height: 1.5;
+}
+
+/* ---------- 结果卡 ---------- */
+.result-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.kv {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 5px 0;
+  font-size: 14px;       /* 字阶 2/4 */
+  line-height: 1.5;
+}
+.kv .k { flex: none; color: var(--sage-11); }
+.kv .v {
+  color: var(--sage-12);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  word-break: break-all;
+}
+.kv .v.mono { font-size: 12px; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+
+.est {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 0.5px solid var(--sage-5);
+}
+.est-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.est-label { font-size: 14px; font-weight: 500; color: var(--sage-12); }
+.fullscale {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--sage-11);
+}
+.note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--sage-10);
+}
+
+/* ---------- 原始数据（内嵌块：同心圆角 8px） ---------- */
+.raw {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  background: var(--sage-2);
+  border: 0.5px solid var(--sage-5);
+  border-radius: 8px;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--sage-11);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* ---------- 适配机型 ---------- */
+.compat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 0.5px solid var(--sage-5);
+  font-size: 14px;
+  color: var(--sage-12);
+}
+.compat-row:last-of-type { border-bottom: none; }
+.compat-list { margin-top: 6px; }
+.compat-note {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  background: var(--sage-2);
+  border: 0.5px solid var(--sage-5);
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--sage-11);
+}
+
+/* ---------- 页脚 ---------- */
+.page-footer { text-align: center; padding-top: 4px; }
+.repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--teal-11);
+  text-decoration: none;
+}
+.repo-link svg { flex: none; }
+.repo-link:active { color: var(--teal-10); }
+.author {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--sage-10);
+}
+
+/* ---------- 弹窗图标 ---------- */
+.dialog-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.dialog-icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dialog-icon.ok { background: var(--teal-3); color: var(--teal-11); }
+.dialog-icon.bad { background: var(--red-3); color: var(--red-11); }
+.dialog-icon.warn { background: var(--amber-3); color: var(--amber-11); }
+.dialog-title { font-size: 16px; font-weight: 600; color: var(--sage-12); }
+.dialog-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--sage-11);
+}
+
+/* ---------- Ant Design 组件校正（颜色来自 Radix 变量 / 0.5px 边框 / 同心圆角） ---------- */
+.ant-btn { border-radius: 8px; font-weight: 500; }
+.ant-btn-default { border-color: var(--sage-8); color: var(--sage-12); }
+.ant-btn-dangerous { border-color: var(--red-9); }
+.ant-btn-lg { height: 44px; }
+
+.ant-tag {
+  border-radius: 6px;
+  background: var(--sage-3);
+  color: var(--sage-11);
+  border: 0.5px solid var(--sage-6);
+  font-weight: 500;
+  margin-inline-end: 0;
+}
+
+.ant-alert { border-radius: 10px; border-width: 0.5px; }
+.ant-alert-error { background: var(--red-2); border-color: var(--red-6); }
+.ant-alert-warning { background: var(--amber-2); border-color: var(--amber-6); }
+.ant-alert-success { background: var(--teal-2); border-color: var(--teal-6); }
+
+.ant-modal .ant-modal-content { border-radius: 12px; padding: 20px; }
+.ant-modal .ant-modal-header { margin-bottom: 4px; }
+
+.ant-input-number { border-radius: 8px; }
+.ant-progress-text { font-size: 14px !important; color: var(--sage-12); }
